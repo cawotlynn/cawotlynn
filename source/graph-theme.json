@@ -1,0 +1,11 @@
+{
+  "type": "normal",
+  "fileName": "profile-lynn.svg",
+  "backgroundColor": "#1C1917",
+  "foregroundColor": "#FAF7F2",
+  "strongColor": "#E9B9B0",
+  "weakColor": "#CFC6BC",
+  "radarColor": "#E9B9B0",
+  "growingAnimation": false,
+  "contribColors": ["#3A332F", "#8A2A3D", "#B9606E", "#E9B9B0", "#F3DFA8"]
+}

@@ -1,9 +1,10 @@
-"""Builds every SVG in ../assets. Edit the text in CARDS or BUTTONS, then run:
+"""Builds every SVG in ../assets. Edit the settings below, then run:
 
     pip install uharfbuzz
     python build_assets.py
 
 Text is saved as outlines because GitHub blocks web fonts inside README images.
+All motion is CSS inside the SVG, and it is switched off for visitors who prefer reduced motion.
 """
 import math
 from pathlib import Path
@@ -18,32 +19,42 @@ INK, INK_LINE = "#1C1917", "#4A423D"
 PAPER, MUTED = "#FAF7F2", "#CFC6BC"
 MAROON, MAROON_DARK, BLUSH = "#6E1B2A", "#551420", "#E9B9B0"
 
-BUTTONS = [
-    # file name, label, main button?
-    ("button-portfolio", "View portfolio", True),
-    ("button-cv", "Read my CV", False),
-    ("button-linkedin", "LinkedIn", False),
-    ("button-email", "Email me", False),
+PASTEL = {"maroon": MAROON, "blush": "#EFC3BA", "butter": "#F3DFA8", "sage": "#CBD8BC", "blue": "#C3D3DE"}
+
+# ---------- header ----------
+NAME = "Song Tung Lynn"
+SUBTITLES = ["CS (AI) @ Universiti Malaya", "Code \u00b7 Design \u00b7 AI"]
+KEYS = [("L", "blush"), ("Y", "ink"), ("N", "paper"), ("N", "blush")]
+WAVE_COUNT = "1"  # "infinite" repeats the keycap wave every 8 seconds
+
+# ---------- pills: file name, label, colour, icon ----------
+PILLS = [
+    ("contact-portfolio", "View portfolio", "maroon", None),
+    ("contact-cv", "Read my CV", "butter", None),
+    ("contact-linkedin", "LinkedIn", "blue", None),
+    ("contact-email", "Email me", "sage", None),
+    ("action-demo", "Demo", "blush", "play"),
+    ("action-code", "Code", "blue", "code"),
+    ("skill-typescript", "TypeScript", "blush", None),
+    ("skill-javascript", "JavaScript", "blush", None),
+    ("skill-html-css", "HTML/CSS", "blush", None),
+    ("skill-java", "Java", "blush", None),
+    ("skill-python", "Python", "blush", None),
+    ("skill-react", "React", "butter", None),
+    ("skill-tailwind-css", "Tailwind CSS", "butter", None),
+    ("skill-threejs", "Three.js", "butter", None),
+    ("skill-supabase", "Supabase", "butter", None),
+    ("skill-vite", "Vite", "sage", None),
+    ("skill-playwright", "Playwright", "sage", None),
+    ("skill-git", "Git", "sage", None),
 ]
 
-CARDS = {
-    "worksheet-studio": dict(
-        title="Worksheet Studio",
-        text="Builds printable worksheets with answer keys from the Malaysian syllabus, in English, "
-        "Chinese or both. Covers 11 subjects, from Primary 1 to Form 5.",
-        tags=["React", "TypeScript", "Supabase"],
-    ),
-    "particle-field": dict(
-        title="Particle Field",
-        text="A sphere of 3,000 particles that you move, resize and burst with hand gestures over your webcam.",
-        tags=["JavaScript", "Three.js", "MediaPipe"],
-    ),
-    "flashcards": dict(
-        title="Flashcards",
-        text="Turns notes, slides and screenshots into flashcards, then uses your ratings to schedule each review.",
-        tags=["TypeScript", "Vite", "Playwright"],
-    ),
-}
+# ---------- project banners: file name, title, three tags at most ----------
+BANNERS = [
+    ("worksheet-studio", "Worksheet Studio", ["React", "TypeScript", "Supabase"]),
+    ("particle-field", "Particle Field", ["JavaScript", "Three.js", "MediaPipe"]),
+    ("flashcards", "Flashcards", ["TypeScript", "Vite", "Playwright"]),
+]
 
 
 # ---------- text as outlines ----------
@@ -85,42 +96,32 @@ class Svg:
     """Collects shapes. Each glyph is stored once and reused."""
 
     def __init__(self, w, h, label):
-        self.w, self.h, self.label, self.glyphs, self.body = w, h, label, {}, []
+        self.w, self.h, self.label, self.glyphs, self.body, self.css = w, h, label, {}, [], ""
 
     def add(self, markup):
         self.body.append(markup)
 
-    def text(self, x, y, text, font, size, fill, anchor="start", extra=""):
+    def text(self, x, y, text, font, size, fill, anchor="start", extra="", typed=None):
+        """`typed` is (start, seconds per letter). It makes the letters appear one at a time."""
         if anchor == "middle":
             x -= font.width(text, size) / 2
         s, pen, uses = size / font.upem, 0, []
-        for info, pos in font.shape(text):
+        for i, (info, pos) in enumerate(font.shape(text)):
             gid = f"{font.key}{info.codepoint}"
+            delay = f' class="k" style="animation-delay:{typed[0] + i * typed[1]:.2f}s"' if typed else ""
             path = self.glyphs.get(gid) or font.outline(info.codepoint)
             if path:
                 self.glyphs[gid] = path
-                uses.append(f'<use href="#{gid}" x="{pen + pos.x_offset}"/>')
+                uses.append(f'<use href="#{gid}" x="{pen + pos.x_offset}"{delay}/>')
             pen += pos.x_advance
         self.add(f'<g transform="translate({x:.2f} {y:.2f}) scale({s:.5f} {-s:.5f})" fill="{fill}"{extra}>{"".join(uses)}</g>')
-
-    def paragraph(self, x, y, text, width, size, leading, fill):
-        line = ""
-        for word in text.split():
-            trial = f"{line} {word}".strip()
-            if line and SANS.width(trial, size) > width:
-                self.text(x, y, line, SANS, size, fill)
-                y, line = y + leading, word
-            else:
-                line = trial
-        self.text(x, y, line, SANS, size, fill)
-        return y
 
     def save(self, name):
         defs = "".join(f'<path id="{k}" d="{d}"/>' for k, d in self.glyphs.items())
         (OUT / f"{name}.svg").write_text(
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{self.h}" '
             f'viewBox="0 0 {self.w} {self.h}" role="img" aria-label="{self.label}">\n'
-            f"<title>{self.label}</title>\n<defs>{defs}</defs>\n" + "\n".join(self.body) + "\n</svg>\n",
+            f"<title>{self.label}</title>\n{self.css}<defs>{defs}</defs>\n" + "\n".join(self.body) + "\n</svg>\n",
             encoding="utf-8",
         )
 
@@ -185,22 +186,88 @@ def keycap(svg, x, y, label, tone, lift=0):
     svg.add("</g>")
 
 
+def panel(svg, w, h, fill):
+    """The frame every banner shares: 2 px ink border and a hard offset shadow."""
+    svg.add(f'<rect x="{SHADOW}" y="{SHADOW}" width="{w}" height="{h}" rx="14" fill="{BLUSH}"/>')
+    svg.add(f'<rect width="{w}" height="{h}" rx="14" fill="{fill}"/>')
+
+
+def border(svg, w, h):
+    svg.add(f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="13" fill="none" stroke="{INK}" stroke-width="2"/>')
+
+
+SHADOW = 6
+
+
+def sparkle(svg, x, y, size, seconds, delay):
+    q = size * 0.2
+    star = f"M0 {-size}Q{q} {-q} {size} 0Q{q} {q} 0 {size}Q{-q} {q} {-size} 0Q{-q} {-q} 0 {-size}Z"
+    svg.add(
+        f'<g transform="translate({x} {y}) rotate(12)"><g class="s" style="animation-duration:{seconds}s;animation-delay:{delay}s" '
+        f'stroke="{INK}" stroke-width="1.6" stroke-linejoin="round">'
+        f'<path d="{star}" transform="translate({size * .14:.1f} {size * .2:.1f})" fill="{INK}"/>'
+        f'<path d="{star}" fill="{PASTEL["butter"]}"/></g></g>'
+    )
+
+
 def header():
-    svg = Svg(824, 236, "Hello, I'm Song Tung Lynn")
-    svg.add('<clipPath id="panel"><rect width="824" height="236" rx="12"/></clipPath>')
-    svg.add(f'<g clip-path="url(#panel)"><rect width="824" height="236" fill="{MAROON}"/>')
-    svg.text(46, 90, "Hello, I\u2019m", SERIF, 28, BLUSH)
-    svg.text(42, 156, "Song Tung Lynn", SCRIPT, 72, PAPER)
-    svg.add('<g transform="translate(563 70) scale(.63)">')
-    for i in range(4):
-        svg.add(f'<path d="{path(key_outline(i * 1.1, 0, 0, .17, 0))}" transform="translate(12 12)" fill="{MAROON_DARK}"/>')
-    for i, (letter, tone, lift) in enumerate([("L", "blush", 0), ("Y", "ink", 0), ("N", "paper", 0), ("N", "blush", 0)]):
-        keycap(svg, i * 1.1, 0, letter, tone, lift)
-    svg.add("</g></g>")
+    w, h = 818, 264
+    svg = Svg(w + SHADOW, h + SHADOW, f"Hello, I'm {NAME}. {SUBTITLES[0]}. {SUBTITLES[1]}.")
+    panel(svg, w, h, MAROON)
+    svg.text(46, 62, "Hello, I\u2019m", SERIF, 25, BLUSH)
+
+    # Type each line, and note where the cursor is at every moment.
+    lines = [(42, 130, NAME, SCRIPT, 72, PAPER, 0.09), (46, 188, SUBTITLES[0], SERIF, 26, PAPER, 0.045), (46, 223, SUBTITLES[1], SERIF, 26, BLUSH, 0.045)]
+    clock, stops, wave_start = 0.5, [], 0
+    for x, y, text, font, size, fill, pace in lines:
+        svg.text(x, y, text, font, size, fill, typed=(clock, pace))
+        pen, tall = x, 1 if font is SCRIPT else 0.48
+        stops.append((clock - 0.25, x, y, tall))
+        for i, (_, pos) in enumerate(font.shape(text)):
+            if text == NAME and i == NAME.rindex(" ") + 1:
+                wave_start = clock + i * pace  # the keys move as "Lynn" is typed
+            pen += pos.x_advance * size / font.upem
+            stops.append((clock + i * pace, pen + 8, y, tall))
+        clock += len(text) * pace + 0.45
+    end = stops[-1][0]
+    move = lambda x, y, tall: f"transform:translate({x:.1f}px,{y + 6}px) scaleY({tall})"
+    frames = "".join(f"{max(t, 0) / end * 100:.2f}%{{{move(x, y, t2)}}}" for t, x, y, t2 in [(0, *stops[0][1:])] + stops)
+    svg.add(f'<g class="c"><rect class="b" y="-56" width="2.5" height="56" fill="{BLUSH}"/></g>')
+
+    svg.add('<g transform="translate(560 84) scale(.63)">')
+    for i in range(len(KEYS)):
+        svg.add(f'<g transform="translate(12 12)"><path class="w d" style="animation-delay:{wave_start + i * .16:.2f}s" d="{path(key_outline(i * 1.1, 0, 0, .17, 0))}" fill="{MAROON_DARK}"/></g>')
+    for i, (letter, tone) in enumerate(KEYS):
+        svg.add(f'<g class="w" style="animation-delay:{wave_start + i * .16:.2f}s">')
+        keycap(svg, i * 1.1, 0, letter, tone)
+        svg.add("</g>")
+    svg.add("</g>")
+    for args in [(716, 62, 17, 3.2, 0.4), (760, 98, 9, 2.6, 1.3), (556, 198, 8, 2.9, 0.9), (598, 222, 13, 3.6, 1.9)]:
+        sparkle(svg, *args)
+    border(svg, w, h)
+
+    svg.css = f"""<style>
+.c{{{move(*stops[-1][1:])}}}
+@media (prefers-reduced-motion:no-preference){{
+.k{{animation:type 1ms both}}
+.c{{animation:move {end:.2f}s step-end both}}
+.b{{animation:blink 1.1s step-end {end:.2f}s infinite}}
+.w{{animation:wave 8s ease-in-out {WAVE_COUNT} both}}
+.d{{animation-name:shade}}
+.s{{transform-box:fill-box;transform-origin:center;animation:twinkle 3s ease-in-out infinite}}
+}}
+@keyframes type{{from{{opacity:0}}to{{opacity:1}}}}
+@keyframes blink{{50%{{opacity:0}}}}
+@keyframes wave{{0%,11%,100%{{transform:translateY(0)}}4.5%{{transform:translateY(-26px)}}8.5%{{transform:translateY(3px)}}}}
+@keyframes shade{{0%,11%,100%{{transform:none;opacity:1}}4.5%{{transform:translate(12px,10px);opacity:.6}}}}
+@keyframes twinkle{{0%,100%{{transform:scale(1);opacity:1}}50%{{transform:scale(.55) rotate(20deg);opacity:.45}}}}
+@keyframes move{{{frames}}}
+</style>
+"""
     svg.save("header")
 
 
-# ---------- card artwork, drawn around (0, 0) ----------
+# ---------- banner artwork, drawn around (0, 0) ----------
 def art_worksheet(svg):
     def sheet(tilt, x, fill, body):
         svg.add(f'<g transform="translate({x} 6) rotate({tilt})"><rect x="-56" y="-76" width="112" height="152" rx="4" fill="{fill}" stroke="{INK}" stroke-width="2"/>')
@@ -279,80 +346,50 @@ ART = {
 }
 
 
-def card_text(svg, card, x, y, width, title_size, tags_y, link_y):
-    svg.text(x, y, card["title"], SERIF, title_size, PAPER)
-    svg.paragraph(x, y + 34, card["text"], width, 16, 25, MUTED)
-    tx = x
-    for tag in card["tags"]:
-        w = MEDIUM.width(tag, 13.5) + 24
-        svg.add(f'<rect x="{tx + .5:.1f}" y="{tags_y + .5}" width="{w:.1f}" height="27" rx="13.5" fill="none" stroke="{INK_LINE}"/>')
-        svg.text(tx + 12.5, tags_y + 19, tag, MEDIUM, 13.5, PAPER)
-        tx += w + 8
-    svg.text(x, link_y, "Open live demo", MEDIUM, 15.5, BLUSH)
-    svg.add(f'<path d="M{x} {link_y + 5}h{MEDIUM.width("Open live demo", 15.5):.1f}" stroke="{BLUSH}" stroke-width="1.2"/>')
-
-
-def line_count(text, width, size):
-    count, line = 1, ""
-    for word in text.split():
-        trial = f"{line} {word}".strip()
-        if line and SANS.width(trial, size) > width:
-            count, line = count + 1, word
-        else:
-            line = trial
-    return count
-
-
-def label(card):
-    return f'{card["title"]}. {card["text"]} Built with {", ".join(card["tags"])}.'
-
-
-def tall_card(slug, name, left=0, right=0, below=14):
-    """404 px wide. The clear space beside and below it is the gap to the next card."""
-    card, (bg, art) = CARDS[slug], ART[slug]
-    lines = line_count(card["text"], 356, 16)
-    h = 238 + 34 + (lines - 1) * 25 + 118
-    svg = Svg(404 + left + right, h + below, label(card))
-    svg.add(f'<g transform="translate({left} 0)"><clipPath id="c"><rect width="404" height="{h}" rx="12"/></clipPath>')
-    svg.add(f'<g clip-path="url(#c)"><rect width="404" height="{h}" fill="{INK}"/><rect width="404" height="196" fill="{bg}"/>')
-    svg.add('<g transform="translate(202 98)">')
+def banner(slug, title, tags):
+    (bg, art), w, h, split = ART[slug], 818, 214, 424
+    svg = Svg(w + SHADOW, h + SHADOW, f'{title}. Built with {", ".join(tags)}.')
+    panel(svg, w, h, INK)
+    svg.add(f'<clipPath id="art"><path d="M{split} 0H{w - 14}a14 14 0 0 1 14 14V{h - 14}a14 14 0 0 1 -14 14H{split}Z"/></clipPath>')
+    svg.add(f'<g clip-path="url(#art)"><rect x="{split}" width="{w - split}" height="{h}" fill="{bg}"/>')
+    svg.add(f'<g transform="translate({(split + w) / 2} {h / 2 - 2}) scale(1.08)">')
     art(svg)
-    svg.add("</g></g>")
-    svg.add(f'<rect x=".5" y=".5" width="403" height="{h - 1}" rx="11.5" fill="none" stroke="{INK_LINE}"/>')
-    card_text(svg, card, 24, 238, 356, 27, h - 94, h - 27)
-    svg.add("</g>")
-    svg.save(name)
+    svg.add(f'</g></g><path d="M{split} 0V{h}" stroke="{INK}" stroke-width="2"/>')
+    svg.text(36, 103, title, SERIF, 46, PAPER)
+    x = 38
+    for tag in tags:
+        svg.text(x, 146, tag, SANS, 19, MUTED)
+        x += SANS.width(tag, 19) + 22
+    border(svg, w, h)
+    svg.save(f"banner-{slug}")
 
 
-def wide_card(slug, name):
-    card, (bg, art), h = CARDS[slug], ART[slug], 272
-    svg = Svg(824, h, label(card))
-    svg.add(f'<clipPath id="c"><rect width="824" height="{h}" rx="12"/></clipPath>')
-    svg.add(f'<g clip-path="url(#c)"><rect width="824" height="{h}" fill="{INK}"/><rect width="404" height="{h}" fill="{bg}"/>')
-    svg.add(f'<g transform="translate(202 {h / 2}) scale(1.2)">')
-    art(svg)
-    svg.add("</g></g>")
-    svg.add(f'<rect x=".5" y=".5" width="823" height="{h - 1}" rx="11.5" fill="none" stroke="{INK_LINE}"/>')
-    card_text(svg, card, 436, 54, 356, 31, h - 86, h - 25)
-    svg.save(name)
+ICONS = {  # drawn in a 14 px box around (0, 0)
+    "play": '<path d="M-4 -6L6 0L-4 6Z" fill="{0}" stroke="{0}" stroke-width="1.6" stroke-linejoin="round"/>',
+    "code": '<path d="M-4 -5L-9 0L-4 5M4 -5L9 0L4 5" fill="none" stroke="{0}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+}
 
 
-def button(name, text, main):
-    w = round(MEDIUM.width(text, 15.5) + 44)
-    svg = Svg(w, 40, text)
-    svg.add(f'<rect x=".75" y=".75" width="{w - 1.5}" height="38.5" rx="19.25" fill="{MAROON if main else INK}" stroke="{MAROON if main else INK_LINE}" stroke-width="1.5"/>')
-    svg.text(w / 2, 25.5, text, MEDIUM, 15.5, PAPER, "middle")
+def pill(name, text, colour, icon):
+    size, h, drop = 15, 34, 3
+    ink = PAPER if colour == "maroon" else INK
+    lead = 24 if icon else 0
+    w = round(MEDIUM.width(text, size) + 34 + lead)
+    svg = Svg(w + drop + 1, h + drop + 1, text)  # the spare pixel keeps neighbours apart
+    shadow = BLUSH if colour == "maroon" else MAROON
+    svg.add(f'<rect x="{drop}" y="{drop}" width="{w}" height="{h}" rx="{h / 2}" fill="{shadow}"/>')
+    svg.add(f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="{h / 2 - 1}" fill="{PASTEL[colour]}" stroke="{INK}" stroke-width="2"/>')
+    if icon:
+        svg.add(f'<g transform="translate(25 {h / 2})">{ICONS[icon].format(ink)}</g>')
+    svg.text(17 + lead, 22.4, text, MEDIUM, size, ink)
     svg.save(name)
 
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     header()
-    for args in BUTTONS:
-        button(*args)
-    wide_card("worksheet-studio", "card-worksheet-studio")
-    tall_card("particle-field", "card-particle-field", right=6)
-    tall_card("flashcards", "card-flashcards", left=6)
-    for slug in CARDS:
-        tall_card(slug, f"card-{slug}-mobile", below=0 if slug == "worksheet-studio" else 14)
+    for args in BANNERS:
+        banner(*args)
+    for args in PILLS:
+        pill(*args)
     print("\n".join(f"{p.name}  {p.stat().st_size / 1024:.1f} KB" for p in sorted(OUT.glob("*.svg"))))
