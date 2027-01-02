@@ -1,109 +1,97 @@
-<a href="https://cawotlynn.github.io/portfolio/"><img src="assets/header.svg" width="824" alt="Hello, I'm Song Tung Lynn. CS (AI) at Universiti Malaya. Code, design, AI."></a>
-
-### I build web apps that make teaching and studying easier.
-
-I'm a first-year Computer Science (AI) student, and I volunteer each week as a tutor with Ajar-Ajar Malaysia, which is where the idea for Worksheet Studio came from. I mostly work in TypeScript and React. **I'm looking for my first software engineering or AI internship.**
-
-<p>
-  <a href="https://cawotlynn.github.io/portfolio/"><img src="assets/contact-portfolio.svg" alt="View portfolio"></a>
-  <a href="https://cawotlynn.github.io/portfolio/Song_Tung_Lynn_CV.pdf"><img src="assets/contact-cv.svg" alt="Read my CV"></a>
-  <a href="https://www.linkedin.com/in/song-tung-lynn-917035310/"><img src="assets/contact-linkedin.svg" alt="LinkedIn"></a>
-  <a href="mailto:tunglynn20@gmail.com"><img src="assets/contact-email.svg" alt="Email me"></a>
+<p align="center">
+  <a href="https://cawotlynn.github.io/portfolio/"><img src="./assets/banner.svg" width="100%" alt="Song Tung Lynn, CS Student, Interactive Web and AI. A sunset over a mountain lake."></a>
 </p>
 
-## Selected work
-
-<a href="https://worksheet-studio-six.vercel.app/"><img src="assets/banner-worksheet-studio.svg" width="824" alt="Worksheet Studio, built with React, TypeScript and Supabase"></a>
-
-Printable worksheets with answer keys from the Malaysian syllabus, in English, Chinese or both.
-
-<p>
-  <a href="https://worksheet-studio-six.vercel.app/"><img src="assets/action-demo.svg" alt="Worksheet Studio demo"></a>
-  <a href="https://github.com/cawotlynn/worksheet-studio"><img src="assets/action-code.svg" alt="Worksheet Studio code"></a>
+<p align="center">
+  <a href="https://cawotlynn.github.io/portfolio/"><img src="./assets/badges/portfolio.svg" alt="Portfolio"></a>
+  <a href="mailto:tunglynn20@gmail.com"><img src="./assets/badges/email.svg" alt="Email"></a>
+  <a href="https://github.com/cawotlynn"><img src="./assets/badges/github.svg" alt="GitHub"></a>
+  <a href="https://www.linkedin.com/in/song-tung-lynn-917035310/"><img src="./assets/badges/linkedin.svg" alt="LinkedIn"></a>
 </p>
 
-<details>
-<summary><b>How it works</b></summary>
-<br>
-
-- One Zod schema produces the TypeScript types, the JSON Schema sent to Gemini, and the check on its reply. A bad reply is retried once, then reported as an error.
-- Saved worksheets are private. Supabase anonymous sign-in and row level security limit every query to its owner, with no account needed.
-- 33 automated tests in Vitest cover worksheet generation, the library and the syllabus logic.
-- The public demo uses samples I prepared in advance, so it needs no API key and exposes none.
-
-</details>
-
-<br>
-
-<a href="https://particles-field.netlify.app/"><img src="assets/banner-particle-field.svg" width="824" alt="Particle Field, built with JavaScript, Three.js and MediaPipe"></a>
-
-A sphere of 3,000 particles that you move, resize and burst with hand gestures over your webcam.
-
-<p>
-  <a href="https://particles-field.netlify.app/"><img src="assets/action-demo.svg" alt="Particle Field demo"></a>
-  <a href="https://github.com/cawotlynn/Particle-field"><img src="assets/action-code.svg" alt="Particle Field code"></a>
+<p align="center">
+  First-year CS student building interactive things for the web.<br>
+  <b>Looking for my first internship.</b>
 </p>
 
-<details>
-<summary><b>How it works</b></summary>
-<br>
+<h2 align="center">Skills</h2>
 
-- MediaPipe Hands tracks up to two hands in the browser. No video is sent to a server.
-- One hand moves and spins the sphere, two hands resize it, and a pinch charges the burst.
-- Mouse and touch controls mean it also works without a camera.
+<p align="center"><b>Languages</b></p>
 
-</details>
-
-<br>
-
-<a href="https://flashcard-app-ten-psi.vercel.app/"><img src="assets/banner-flashcards.svg" width="824" alt="Flashcards, built with TypeScript, Vite and Playwright"></a>
-
-Turns notes, slides and screenshots into flashcards, then uses your ratings to schedule each review.
-
-<p>
-  <a href="https://flashcard-app-ten-psi.vercel.app/"><img src="assets/action-demo.svg" alt="Flashcards demo"></a>
-  <a href="https://github.com/cawotlynn/flashcard-app"><img src="assets/action-code.svg" alt="Flashcards code"></a>
+<p align="center">
+  <img src="./assets/badges/python.svg" alt="Python">
+  <img src="./assets/badges/java.svg" alt="Java">
+  <img src="./assets/badges/cpp.svg" alt="C++">
+  <img src="./assets/badges/javascript.svg" alt="JavaScript">
+  <img src="./assets/badges/typescript.svg" alt="TypeScript">
+  <img src="./assets/badges/html.svg" alt="HTML">
+  <img src="./assets/badges/css.svg" alt="CSS">
+  <img src="./assets/badges/sql.svg" alt="SQL">
 </p>
 
-<details>
-<summary><b>How it works</b></summary>
-<br>
+<p align="center"><b>Frameworks and libraries</b></p>
 
-- Imports CSV, TXT, PDF, PowerPoint and image files with PDF.js and Tesseract.js. Files are read on your device and never uploaded.
-- Again, Hard, Good and Easy ratings decide when each card is next due.
-- The dashboard's mastery ring, 7-day chart and 12-week heatmap are built with CSS and inline SVG, without a chart library.
-- Playwright tests cover studying, the dashboard and file imports.
-
-</details>
-
-## Skills
-
-Each one links to a project where I used it. Java, Python and Git link to my portfolio.
-
-**Languages**
-
-<p>
-  <a href="https://github.com/cawotlynn/worksheet-studio"><img src="assets/skill-typescript.svg" alt="TypeScript"></a>
-  <a href="https://github.com/cawotlynn/Particle-field"><img src="assets/skill-javascript.svg" alt="JavaScript"></a>
-  <a href="https://github.com/cawotlynn/flashcard-app"><img src="assets/skill-html-css.svg" alt="HTML/CSS"></a>
-  <a href="https://cawotlynn.github.io/portfolio/#skills"><img src="assets/skill-java.svg" alt="Java"></a>
-  <a href="https://cawotlynn.github.io/portfolio/#skills"><img src="assets/skill-python.svg" alt="Python"></a>
+<p align="center">
+  <img src="./assets/badges/react.svg" alt="React">
+  <img src="./assets/badges/tailwind-css.svg" alt="Tailwind CSS">
+  <img src="./assets/badges/threejs.svg" alt="Three.js">
 </p>
 
-**Frameworks and tools**
+<p align="center"><b>Tools</b></p>
 
-<p>
-  <a href="https://github.com/cawotlynn/worksheet-studio"><img src="assets/skill-react.svg" alt="React"></a>
-  <a href="https://github.com/cawotlynn/worksheet-studio"><img src="assets/skill-tailwind-css.svg" alt="Tailwind CSS"></a>
-  <a href="https://github.com/cawotlynn/Particle-field"><img src="assets/skill-threejs.svg" alt="Three.js"></a>
-  <a href="https://github.com/cawotlynn/worksheet-studio"><img src="assets/skill-supabase.svg" alt="Supabase"></a>
-  <a href="https://github.com/cawotlynn/flashcard-app"><img src="assets/skill-vite.svg" alt="Vite"></a>
-  <a href="https://github.com/cawotlynn/flashcard-app"><img src="assets/skill-playwright.svg" alt="Playwright"></a>
-  <a href="https://cawotlynn.github.io/portfolio/#skills"><img src="assets/skill-git.svg" alt="Git"></a>
+<p align="center">
+  <img src="./assets/badges/git.svg" alt="Git">
+  <img src="./assets/badges/supabase.svg" alt="Supabase">
+  <img src="./assets/badges/vite.svg" alt="Vite">
+  <img src="./assets/badges/playwright.svg" alt="Playwright">
+  <img src="./assets/badges/vercel.svg" alt="Vercel">
 </p>
 
-## GitHub activity
+<h2 align="center">Selected work</h2>
 
-My contributions over the past six months, updated daily. Taller bars are busier days.
-
-<a href="https://github.com/cawotlynn?tab=repositories"><img src="profile-3d-contrib/profile-lynn.svg" width="824" alt="3D chart of my GitHub contributions over the past six months"></a>
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://worksheet-studio-six.vercel.app/"><img src="./assets/projects/worksheet-studio.svg" width="100%" alt="Worksheet Studio banner: marked worksheets and a pencil at golden hour"></a>
+      <h3>Worksheet Studio</h3>
+      <p>Printable worksheets with answer keys from the Malaysian syllabus, in English, Chinese or both.</p>
+      <p><sub>React · TypeScript · Supabase</sub></p>
+      <p>
+        <a href="https://worksheet-studio-six.vercel.app/"><img src="./assets/badges/live-demo.svg" alt="Worksheet Studio live demo"></a>
+        <a href="https://github.com/cawotlynn/worksheet-studio"><img src="./assets/badges/source-code.svg" alt="Worksheet Studio source code"></a>
+      </p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://particles-field.netlify.app/"><img src="./assets/projects/particle-field.svg" width="100%" alt="Particle Field banner: a glowing sphere of particles at sunset"></a>
+      <h3>Particle Field</h3>
+      <p>A sphere of 3,000 particles that you move, resize and burst with hand gestures over your webcam.</p>
+      <p><sub>JavaScript · Three.js · MediaPipe</sub></p>
+      <p>
+        <a href="https://particles-field.netlify.app/"><img src="./assets/badges/live-demo.svg" alt="Particle Field live demo"></a>
+        <a href="https://github.com/cawotlynn/Particle-field"><img src="./assets/badges/source-code.svg" alt="Particle Field source code"></a>
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://flashcard-app-ten-psi.vercel.app/"><img src="./assets/projects/flashcards.svg" width="100%" alt="Flashcards banner: a stack of cards and a progress ring at dusk"></a>
+      <h3>Flashcards</h3>
+      <p>Turns notes, slides and screenshots into flashcards, then uses your ratings to schedule each review.</p>
+      <p><sub>TypeScript · Vite · Playwright</sub></p>
+      <p>
+        <a href="https://flashcard-app-ten-psi.vercel.app/"><img src="./assets/badges/live-demo.svg" alt="Flashcards live demo"></a>
+        <a href="https://github.com/cawotlynn/flashcard-app"><img src="./assets/badges/source-code.svg" alt="Flashcards source code"></a>
+      </p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://hogwarts-spellbook.netlify.app/"><img src="./assets/projects/hogwarts-spells.svg" width="100%" alt="The Hogwarts Book of Spells banner: an owl on a scroll under a crescent moon"></a>
+      <h3>The Hogwarts Book of Spells</h3>
+      <p>Say one of 25 spells out loud, or type it, and an owl brings you a scroll explaining what it does.</p>
+      <p><sub>JavaScript · Web Speech API · CSS</sub></p>
+      <p>
+        <a href="https://hogwarts-spellbook.netlify.app/"><img src="./assets/badges/live-demo.svg" alt="The Hogwarts Book of Spells live demo"></a>
+        <a href="https://github.com/cawotlynn/Hogwarts-Book-of-Spells"><img src="./assets/badges/source-code.svg" alt="The Hogwarts Book of Spells source code"></a>
+      </p>
+    </td>
+  </tr>
+</table>

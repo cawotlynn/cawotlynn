@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="41" viewBox="0 0 96 41" role="img" aria-label="HTML">
+<title>HTML</title>
+<style>@media (prefers-reduced-motion:reduce){.float{transform:none!important}.sheen{display:none}}</style>
+<defs><path id="b20" d="M135 0L135 1490L440 1490L440 888L1089 888L1089 1490L1395 1490L1395 0L1089 0L1089 635L440 635L440 0L135 0Z"/><path id="b43" d="M75 1237L75 1490L1292 1490L1292 1237L837 1237L837 0L531 0L531 1237L75 1237Z"/><path id="b29" d="M135 0L135 1490L603 1490L845 806Q860 758 880 682Q899 606 919 518Q939 430 956 347Q974 264 985 203L926 203Q937 263 954 346Q972 428 992 516Q1012 604 1032 681Q1051 758 1066 806L1304 1490L1774 1490L1774 0L1467 0L1467 703Q1467 751 1469 824Q1471 897 1473 982Q1475 1066 1477 1152Q1479 1237 1480 1313L1499 1313Q1480 1230 1457 1142Q1434 1053 1410 970Q1387 887 1366 818Q1345 748 1330 703L1083 0L826 0L575 703Q560 748 539 816Q518 885 494 968Q471 1051 447 1140Q423 1228 401 1313L425 1313Q426 1241 428 1156Q430 1071 432 986Q435 900 436 826Q438 753 438 703L438 0L135 0Z"/><path id="b28" d="M135 0L135 1490L440 1490L440 253L1083 253L1083 0L135 0Z"/></defs>
+<linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6d2" stop-opacity="1"/><stop offset="1" stop-color="#ffb78f" stop-opacity="1"/></linearGradient>
+<linearGradient id="light" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="face"><rect x="2" y="2" width="92" height="32" rx="11"/></clipPath>
+<g transform="translate(0 2)">
+<rect x="1" y="4" width="94" height="34" rx="12" fill="#2a1b2e" stroke="#2a1b2e" stroke-width="2"/>
+<g class="float"><animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="3.6s" begin="-3.15s" repeatCount="indefinite"/>
+<rect x="1" y="1" width="94" height="34" rx="12" fill="url(#fill)" stroke="#2a1b2e" stroke-width="2"/>
+<rect x="9" y="4" width="78" height="4" rx="2" fill="#fff" opacity="0.75"/>
+<g class="sheen" clip-path="url(#face)"><g transform="translate(-34 0)"><animateTransform attributeName="transform" type="translate" values="-34 0;113 0;113 0" keyTimes="0;0.204;1" calcMode="spline" keySplines=".4 0 .6 1;0 0 1 1" dur="5.4s" begin="-2.37s" repeatCount="indefinite"/><rect width="30" height="36" transform="skewX(-20)" fill="url(#light)"/></g></g>
+<g transform="translate(14 10.5) scale(0.6667)"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z" fill="#1f1614"/></g>
+<g transform="translate(38.00 23.90) scale(0.00732 -0.00732)" fill="#1f1614"><use href="#b20" x="0"/><use href="#b43" x="1530"/><use href="#b29" x="2897"/><use href="#b28" x="4805"/></g>
+</g></g>
+</svg>

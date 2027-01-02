@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="73" height="41" viewBox="0 0 73 41" role="img" aria-label="Git">
+<title>Git</title>
+<style>@media (prefers-reduced-motion:reduce){.float{transform:none!important}.sheen{display:none}}</style>
+<defs><path id="b19" d="M795 -20Q586 -20 428 72Q271 165 182 336Q94 508 94 743Q94 985 186 1156Q278 1328 435 1419Q592 1510 788 1510Q914 1510 1022 1474Q1131 1437 1216 1370Q1300 1303 1354 1212Q1407 1120 1423 1010L1113 1010Q1097 1063 1068 1106Q1040 1148 1000 1178Q959 1208 907 1224Q855 1239 793 1239Q678 1239 590 1182Q502 1124 453 1014Q404 904 404 746Q404 588 452 478Q501 367 589 309Q677 251 797 251Q905 251 982 290Q1059 329 1100 401Q1142 473 1142 571L1206 562L818 562L818 794L1438 794L1438 608Q1438 412 1355 272Q1272 131 1127 56Q982 -20 795 -20Z"/><path id="b76" d="M128 0L128 1118L428 1118L428 0L128 0ZM278 1264Q210 1264 162 1309Q114 1354 114 1418Q114 1482 162 1527Q210 1572 278 1572Q346 1572 394 1528Q443 1483 443 1418Q443 1354 394 1309Q346 1264 278 1264Z"/><path id="b101" d="M683 1118L683 889L20 889L20 1118L683 1118ZM174 1384L474 1384L474 327Q474 274 498 248Q521 223 576 223Q593 223 624 228Q655 232 671 236L714 11Q664 -4 614 -10Q565 -16 520 -16Q352 -16 263 66Q174 148 174 301L174 1384Z"/></defs>
+<linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc2ae" stop-opacity="1"/><stop offset="1" stop-color="#f28a70" stop-opacity="1"/></linearGradient>
+<linearGradient id="light" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="face"><rect x="2" y="2" width="69" height="32" rx="11"/></clipPath>
+<g transform="translate(0 2)">
+<rect x="1" y="4" width="71" height="34" rx="12" fill="#2a1b2e" stroke="#2a1b2e" stroke-width="2"/>
+<g class="float"><animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="3.6s" begin="-0.45s" repeatCount="indefinite"/>
+<rect x="1" y="1" width="71" height="34" rx="12" fill="url(#fill)" stroke="#2a1b2e" stroke-width="2"/>
+<rect x="9" y="4" width="55" height="4" rx="2" fill="#fff" opacity="0.75"/>
+<g class="sheen" clip-path="url(#face)"><g transform="translate(-34 0)"><animateTransform attributeName="transform" type="translate" values="-34 0;90 0;90 0" keyTimes="0;0.204;1" calcMode="spline" keySplines=".4 0 .6 1;0 0 1 1" dur="5.4s" begin="-3.94s" repeatCount="indefinite"/><rect width="30" height="36" transform="skewX(-20)" fill="url(#light)"/></g></g>
+<g transform="translate(14 10.5) scale(0.6667)"><path d="M23.546 10.93L13.067.452c-.604-.603-1.582-.603-2.188 0L8.708 2.627l2.76 2.76c.645-.215 1.379-.07 1.889.441.516.515.658 1.258.438 1.9l2.658 2.66c.645-.223 1.387-.078 1.9.435.721.72.721 1.884 0 2.604-.719.719-1.881.719-2.6 0-.539-.541-.674-1.337-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348.713.721.713 1.883 0 2.6-.719.721-1.889.721-2.609 0-.719-.719-.719-1.879 0-2.598.182-.18.387-.316.605-.406V8.835c-.217-.091-.424-.222-.6-.401-.545-.545-.676-1.342-.396-2.009L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477c.604.604 1.582.604 2.186 0l10.43-10.43c.605-.603.605-1.582 0-2.187" fill="#1f1614"/></g>
+<g transform="translate(38.00 23.90) scale(0.00732 -0.00732)" fill="#1f1614"><use href="#b19" x="0"/><use href="#b76" x="1537"/><use href="#b101" x="2092"/></g>
+</g></g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="82" height="41" viewBox="0 0 82 41" role="img" aria-label="SQL">
+<title>SQL</title>
+<style>@media (prefers-reduced-motion:reduce){.float{transform:none!important}.sheen{display:none}}</style>
+<defs><path id="b42" d="M681 -22Q502 -22 370 33Q237 88 163 196Q89 304 85 462L382 462Q388 387 427 336Q466 286 531 261Q596 236 678 236Q760 236 820 260Q881 283 915 326Q949 369 949 426Q949 477 918 512Q888 546 831 571Q774 596 692 615L528 656Q339 702 232 800Q125 899 125 1061Q125 1196 198 1297Q270 1398 396 1454Q523 1510 685 1510Q850 1510 973 1454Q1096 1397 1165 1296Q1234 1196 1236 1065L941 1065Q933 1155 864 1204Q796 1253 682 1253Q605 1253 550 1231Q495 1209 466 1170Q437 1131 437 1081Q437 1026 470 990Q504 953 558 930Q613 908 676 893L811 860Q905 839 986 803Q1067 767 1128 714Q1189 662 1222 590Q1256 518 1256 424Q1256 289 1188 188Q1120 88 991 33Q862 -22 681 -22Z"/><path id="b40" d="M695 512L956 512L1094 335L1217 191L1466 -124L1181 -124L1011 88L928 206L695 512ZM789 -20Q592 -20 434 70Q277 160 186 331Q94 502 94 744Q94 987 186 1158Q277 1330 434 1420Q592 1510 789 1510Q987 1510 1144 1420Q1301 1330 1392 1158Q1484 987 1484 744Q1484 502 1392 331Q1301 160 1144 70Q987 -20 789 -20ZM789 251Q905 251 992 308Q1078 364 1126 474Q1174 585 1174 744Q1174 905 1126 1016Q1078 1126 992 1182Q905 1239 789 1239Q674 1239 587 1182Q500 1125 452 1014Q404 904 404 744Q404 585 452 475Q500 365 587 308Q674 251 789 251Z"/><path id="b28" d="M135 0L135 1490L440 1490L440 253L1083 253L1083 0L135 0Z"/></defs>
+<linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4a78" stop-opacity="1"/><stop offset="1" stop-color="#5a2748" stop-opacity="1"/></linearGradient>
+<linearGradient id="light" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="face"><rect x="2" y="2" width="78" height="32" rx="11"/></clipPath>
+<g transform="translate(0 2)">
+<rect x="1" y="4" width="80" height="34" rx="12" fill="#2a1b2e" stroke="#2a1b2e" stroke-width="2"/>
+<g class="float"><animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="3.6s" begin="-2.25s" repeatCount="indefinite"/>
+<rect x="1" y="1" width="80" height="34" rx="12" fill="url(#fill)" stroke="#2a1b2e" stroke-width="2"/>
+<rect x="9" y="4" width="64" height="4" rx="2" fill="#fff" opacity="0.32"/>
+<g class="sheen" clip-path="url(#face)"><g transform="translate(-34 0)"><animateTransform attributeName="transform" type="translate" values="-34 0;99 0;99 0" keyTimes="0;0.204;1" calcMode="spline" keySplines=".4 0 .6 1;0 0 1 1" dur="5.4s" begin="-1.09s" repeatCount="indefinite"/><rect width="30" height="36" transform="skewX(-20)" fill="url(#light)"/></g></g>
+<g transform="translate(14 10.5) scale(0.6667)"><g fill="none" stroke="#f4f1ea" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/></g></g>
+<g transform="translate(38.00 23.90) scale(0.00732 -0.00732)" fill="#f4f1ea"><use href="#b42" x="0"/><use href="#b40" x="1341"/><use href="#b28" x="2932"/></g>
+</g></g>
+</svg>
